@@ -1,0 +1,107 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "title": "API 请求吞吐与 5xx 失败率",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(automind_http_requests_total[5m])) by (status_class)",
+          "legendFormat": "{{status_class}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "列表 vs 问答端到端 P95 延迟 (秒)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(automind_http_request_duration_seconds_bucket{route_template=~\"/api/v1/.*/query(/stream)?\"}[5m])) by (le))",
+          "legendFormat": "QA P95 (s)",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(automind_http_request_duration_seconds_bucket{route_template=~\"/api/v1/.*/documents\"}[5m])) by (le))",
+          "legendFormat": "List P95 (s)",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "问答分阶段耗时 P95 (Rewrite / Retrieval / Generate / Total)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(automind_qa_stage_duration_seconds_bucket[5m])) by (le, stage))",
+          "legendFormat": "{{stage}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "导入队列积压年龄 (秒) 与任务状态",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "automind_ingestion_oldest_queued_seconds",
+          "legendFormat": "Oldest Queued (s)",
+          "refId": "A"
+        },
+        {
+          "expr": "automind_ingestion_jobs_count",
+          "legendFormat": "Jobs ({{state}})",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "安全拦截与越权事件速率 (auth_denied / cross_scope_denied / outbound / frozen)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "targets": [
+        {
+          "expr": "sum(rate(automind_security_events_total[5m])) by (event_type)",
+          "legendFormat": "{{event_type}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "未知待对账模型调用比例 (unknown_calls_ratio)",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "targets": [
+        {
+          "expr": "automind_budget_unknown_calls_ratio",
+          "legendFormat": "Unknown Ratio",
+          "refId": "A"
+        }
+      ]
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": ["automind", "pilot", "slo"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "title": "AutoMind Pilot SLO & Security Overview",
+  "uid": "automind-pilot-slo"
+}

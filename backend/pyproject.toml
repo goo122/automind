@@ -1,0 +1,120 @@
+[project]
+name = "automind-backend"
+version = "0.1.0"
+description = "AutoMind enterprise automotive knowledge assistant backend (M0 baseline)"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14.0",
+    "argon2-cffi>=23.1.0",
+    "asyncpg>=0.30.0",
+    "boto3>=1.35.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.27.2",
+    "pgvector>=0.3.6",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "PyJWT>=2.10.0",
+    "pymupdf>=1.24.0",
+    "python-docx>=1.1.2",
+    "python-multipart>=0.0.12",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "sqlglot>=25.0.0",
+    "structlog>=24.4.0",
+    "typer>=0.12.5",
+    "uvicorn[standard]>=0.32.0",
+    "xlsxwriter>=3.3.5",
+]
+
+[project.scripts]
+automind = "app.cli.main:app"
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.1",
+    "mypy>=1.13.0",
+    "pytest>=8.3.3",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.lint.per-file-ignores]
+"../scripts/*.py" = ["E402"]
+"scripts/*.py" = ["E402"]
+"migrations/versions/*.py" = ["E501"]
+"backend/migrations/versions/*.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = ["boto3.*", "botocore.*", "docx.*", "fitz.*", "pgvector.*", "pymupdf.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.importlinter]
+root_package = "app"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "qa-and-retrieval-isolated-from-knowledge-internals"
+type = "forbidden"
+source_modules = [
+    "app.qa",
+    "app.retrieval",
+]
+forbidden_modules = [
+    "app.ingestion",
+    "app.knowledge.models",
+    "app.knowledge.repository",
+]
+
+[[tool.importlinter.contracts]]
+name = "only-model-gateway-uses-httpx"
+type = "forbidden"
+source_modules = [
+    "app.api",
+    "app.qa",
+    "app.retrieval",
+    "app.knowledge",
+    "app.ingestion",
+]
+forbidden_modules = [
+    "httpx",
+]
+
+[[tool.importlinter.contracts]]
+name = "api-layer-no-direct-worker-or-ingestion"
+type = "forbidden"
+source_modules = [
+    "app.api",
+]
+forbidden_modules = [
+    "app.worker",
+    "app.ingestion",
+]

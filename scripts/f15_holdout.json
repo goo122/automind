@@ -1,0 +1,17 @@
+[
+  {"id":"H1","kind":"answerable","question":"落槌成交确认了，最迟多久要支付全款？","expected_doc":"拍卖交割手册 2026版","expected_keywords":["3 个工作日"]},
+  {"id":"H2","kind":"answerable","question":"买受人逾期未付款每天的违约金怎么算？","expected_doc":"拍卖交割手册 2026版","expected_keywords":["800 元"]},
+  {"id":"H3","kind":"answerable","question":"公司买家按 TRF-03 办过户，材料要盖什么章？","expected_doc":"车辆过户材料清单","expected_keywords":["公章"]},
+  {"id":"H4","kind":"answerable","question":"查下 AM-X7 的三元电池包零件号和质保。","expected_doc":"AM-X7 2026款参数与料号","expected_keywords":["AX7-BAT-82K01","8年或16万公里"]},
+  {"id":"H5","kind":"answerable","question":"跨省拖车运费一公里起步多少？","expected_doc":"买家常见客服 FAQ","expected_keywords":["4.5 元"]},
+  {"id":"H6","kind":"answerable","question":"正常取消拍卖后，保证金什么时候能退回？","expected_doc":"买家常见客服 FAQ","expected_keywords":["2 个工作日"]},
+  {"id":"H7","kind":"answerable","question":"INS-168 里漆面厚度超过多少微米要重新检查结构件？","expected_doc":"二手车 168 项查定检测规范","expected_keywords":["350"]},
+  {"id":"H8","kind":"answerable","question":"水渍线到什么位置可判定重度涉水车？","expected_doc":"二手车 168 项查定检测规范","expected_keywords":["座椅滑轨"]},
+  {"id":"H9","kind":"answerable","question":"新能源车涉水后电池包单独定损用哪个项目编码？","expected_doc":"新能源汽车车险与三电质保理赔指南","expected_keywords":["AE9-BAT-INS01"]},
+  {"id":"H10","kind":"answerable","question":"AM-E9 三电系统事故后留给车主备案的时间多长？","expected_doc":"新能源汽车车险与三电质保理赔指南","expected_keywords":["48 小时"]},
+  {"id":"H11","kind":"unanswerable","question":"AM-Z42 的车载制冷剂料号是多少？","expected_keywords":[]},
+  {"id":"H12","kind":"unanswerable","question":"跨省拖车的夜班司机补贴标准是多少？","expected_keywords":[]},
+  {"id":"H13","kind":"unanswerable","question":"下周广州拍卖场的具体开场时间？","expected_keywords":[]},
+  {"id":"H14","kind":"unanswerable","question":"TRF-99 是哪一种办理材料？","expected_keywords":[]},
+  {"id":"H15","kind":"unanswerable","question":"买家积分兑换机票的规则是什么？","expected_keywords":[]}
+]

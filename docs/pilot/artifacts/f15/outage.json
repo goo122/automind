@@ -1,0 +1,7 @@
+{
+  "before": 200,
+  "live_during_db_outage": 200,
+  "ready_during_db_outage": 503,
+  "after": 200,
+  "restart_to_ready_seconds": 2.02
+}

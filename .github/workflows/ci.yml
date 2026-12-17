@@ -1,0 +1,186 @@
+name: AutoMind CI (M0 Baseline)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install Python 3.12 and dependencies
+        run: |
+          uv python install 3.12
+          uv sync --project backend --frozen
+      - name: Ruff lint
+        run: uv run --project backend ruff check --config backend/pyproject.toml backend scripts
+      - name: Mypy type check
+        run: uv run --project backend mypy --config-file backend/pyproject.toml backend/app
+      - name: Module boundary check (import-linter)
+        working-directory: backend
+        run: uv run lint-imports
+      - name: Run all offline unit tests
+        working-directory: backend
+        run: uv run pytest tests --ignore=tests/integration
+      - name: Export OpenAPI schema and verify no drift
+        run: |
+          uv run --project backend python scripts/openapi_export.py
+          git diff --exit-code docs/openapi.json
+
+  frontend-checks:
+    runs-on: ubuntu-latest
+    needs: backend-checks
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate TypeScript schema from OpenAPI and verify no drift
+        run: |
+          npm run api:generate
+          git diff --exit-code src/api/generated/schema.d.ts
+      - name: ESLint
+        run: npm run lint
+      - name: TypeScript check
+        run: npm run type-check
+      - name: Production build
+        run: npm run build
+
+  infra-smoke:
+    runs-on: ubuntu-latest
+    needs: backend-checks
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: automind
+          POSTGRES_USER: automind_migrator
+          POSTGRES_PASSWORD: automind_migrator_dev_pwd
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U automind_migrator -d automind"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      s3:
+        image: rustfs/rustfs:1.0.7
+        env:
+          RUSTFS_ACCESS_KEY: automind_s3_dev
+          RUSTFS_SECRET_KEY: automind_s3_dev_secret
+          RUSTFS_ADDRESS: 0.0.0.0:9000
+        ports:
+          - 9000:9000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync --project backend --frozen
+      - name: Initialize DB least-privilege roles and run Alembic migrations
+        env:
+          PGPASSWORD: automind_migrator_dev_pwd
+          MIGRATOR_DATABASE_URL: postgresql+asyncpg://automind_migrator:automind_migrator_dev_pwd@localhost:5432/automind
+        run: |
+          psql -h localhost -U automind_migrator -d automind -f deploy/postgres/init-roles.sql
+          uv run --project backend alembic -c backend/alembic.ini upgrade head
+      - name: Run real PostgreSQL RLS, API, and Text2SQL evaluation tests
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql+asyncpg://automind_api:automind_api_dev_pwd@localhost:5432/automind
+          MIGRATOR_DATABASE_URL: postgresql+asyncpg://automind_migrator:automind_migrator_dev_pwd@localhost:5432/automind
+          WORKER_DATABASE_URL: postgresql+asyncpg://automind_worker:automind_worker_dev_pwd@localhost:5432/automind
+          ANALYTICS_DATABASE_URL: postgresql+asyncpg://automind_analytics_ro:automind_analytics_ro_dev_pwd@localhost:5432/automind
+          S3_ENDPOINT_URL: http://localhost:9000
+          S3_ACCESS_KEY: automind_s3_dev
+          S3_SECRET_KEY: automind_s3_dev_secret
+          S3_BUCKET: automind-ci-private
+          S3_REGION: us-east-1
+        run: |
+          uv run pytest tests/integration
+          uv run automind seed --stage m8
+          uv run automind eval-text2sql
+      - name: Run S3 Object Versioning smoke test
+        env:
+          S3_ENDPOINT_URL: http://localhost:9000
+          S3_ACCESS_KEY: automind_s3_dev
+          S3_SECRET_KEY: automind_s3_dev_secret
+          S3_BUCKET: automind-ci-private
+          S3_REGION: us-east-1
+        run: uv run --project backend python scripts/s3_smoke.py
+
+  frontend-e2e:
+    runs-on: ubuntu-latest
+    needs: [backend-checks, frontend-checks]
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_DB: automind
+          POSTGRES_USER: automind_migrator
+          POSTGRES_PASSWORD: automind_migrator_dev_pwd
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U automind_migrator -d automind"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      s3:
+        image: rustfs/rustfs:1.0.7
+        env:
+          RUSTFS_ACCESS_KEY: automind_s3_dev
+          RUSTFS_SECRET_KEY: automind_s3_dev_secret
+          RUSTFS_ADDRESS: 0.0.0.0:9000
+        ports:
+          - 9000:9000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install backend & frontend dependencies
+        run: |
+          uv sync --project backend --frozen
+          npm --prefix frontend ci
+          npx --prefix frontend playwright install chromium
+      - name: Migrate, seed, start backend/worker/preview, and run Playwright E2E
+        env:
+          PGPASSWORD: automind_migrator_dev_pwd
+          DATABASE_URL: postgresql+asyncpg://automind_api:automind_api_dev_pwd@localhost:5432/automind
+          MIGRATOR_DATABASE_URL: postgresql+asyncpg://automind_migrator:automind_migrator_dev_pwd@localhost:5432/automind
+          WORKER_DATABASE_URL: postgresql+asyncpg://automind_worker:automind_worker_dev_pwd@localhost:5432/automind
+          ANALYTICS_DATABASE_URL: postgresql+asyncpg://automind_analytics_ro:automind_analytics_ro_dev_pwd@localhost:5432/automind
+          S3_ENDPOINT_URL: http://localhost:9000
+          S3_ACCESS_KEY: automind_s3_dev
+          S3_SECRET_KEY: automind_s3_dev_secret
+          S3_BUCKET: automind-ci-e2e
+          S3_REGION: us-east-1
+          E2E_BASE_URL: http://127.0.0.1:5173
+        run: |
+          psql -h localhost -U automind_migrator -d automind -f deploy/postgres/init-roles.sql
+          uv run --project backend alembic -c backend/alembic.ini upgrade head
+          uv run --project backend automind seed --stage m8
+          uv run --project backend uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000 &
+          uv run --project backend python -m app.worker.main &
+          npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 &
+          npx --prefix frontend playwright test

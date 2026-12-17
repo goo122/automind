@@ -1,0 +1,79 @@
+groups:
+  - name: automind_pilot_slo_and_security
+    rules:
+      - alert: AutoMindApiHighFailureRate
+        expr: |
+          (
+            sum(rate(automind_http_requests_total{status_class="5xx"}[5m]))
+            / clamp_min(sum(rate(automind_http_requests_total[5m])), 1e-9)
+          ) > 0.05
+          and
+          sum(increase(automind_http_requests_total[5m])) >= 20
+        for: 1m
+        labels:
+          severity: critical
+          owner: app-oncall
+        annotations:
+          summary: "AutoMind API 5 分钟 5xx 失败率超过 5% (总请求 >= 20)"
+          action: "按响应 X-Request-ID 排查 PostgreSQL、检索模块或上游模型接口健康状态"
+
+      - alert: AutoMindQaP95LatencyHigh
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (rate(automind_qa_stage_duration_seconds_bucket{stage="total"}[5m]))
+          ) > 12
+        for: 2m
+        labels:
+          severity: warning
+          owner: backend-lead
+        annotations:
+          summary: "AutoMind 问答端到端 P95 延迟超过 12s 基线"
+          action: "对比 rewrite/retrieval/generate 分阶段指标及 pgvector EXPLAIN 计划"
+
+      - alert: AutoMindListP95LatencyHigh
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (
+              rate(
+                automind_http_request_duration_seconds_bucket{
+                  route_template=~".*/documents|.*/knowledge-bases|.*/conversations"
+                }[5m]
+              )
+            )
+          ) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+          owner: backend-lead
+        annotations:
+          summary: "AutoMind 列表接口 P95 延迟超过 500ms 基线"
+          action: "检查数据库索引选择性与连接池等待情况"
+
+      - alert: AutoMindIngestionQueueBacklog
+        expr: max(automind_ingestion_oldest_queued_seconds) > 600
+        for: 5m
+        labels:
+          severity: warning
+          owner: worker-oncall
+        annotations:
+          summary: "AutoMind 离线文档解析队列最老任务等待超过 10 分钟"
+          action: "检查 Worker 进程存活、解析子进程资源、S3 连通性与模型限流状态"
+
+      - alert: AutoMindSecurityOrOutboundBlock
+        expr: |
+          sum(
+            increase(
+              automind_security_events_total{
+                category=~"cross_scope_denied|outbound_blocked|project_frozen"
+              }[5m]
+            )
+          ) > 0
+        for: 0m
+        labels:
+          severity: page
+          owner: security-platform-lead
+        annotations:
+          summary: "检测到越权阻断、非法模型外发拦截或项目灾备冻结事件"
+          action: "立即按 request_id 核查脱敏安全审计日志并评估是否冻结相关空间"

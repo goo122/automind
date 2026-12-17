@@ -1,0 +1,26 @@
+{
+  "backend": {
+    "files": 149,
+    "sha256": "929fc9ba911e6d70a920ac665425a4d9cfca23f964bbd568ae4fc20ab7191be3"
+  },
+  "frontend": {
+    "files": 82,
+    "sha256": "ff8388bb550266614125ded33fca466337a1029ad6e65d4e76878bbe6f83a6e9"
+  },
+  "configuration": {
+    "files": 16,
+    "sha256": "d96a31d3f7aa05702d22bdcc3bdbcb2313c16f0749184982cff323a116bea871"
+  },
+  "datasets": {
+    "files": 6,
+    "sha256": "b678115b1b6d50d151fd8b4cce4bf59cfa818bbaa9a5ebe3a653b28d8049c590"
+  },
+  "models_and_prompts": {
+    "files": 23,
+    "sha256": "1f6ad7912d02c6577fb4dcd4b751f3db5c9fcd02968fe0da8db3edb42e192c00"
+  },
+  "tests": {
+    "files": 34,
+    "sha256": "77934000ada47805b5d5d140f52f46663e83dd6340c2e1e7f6496b735266b271"
+  }
+}

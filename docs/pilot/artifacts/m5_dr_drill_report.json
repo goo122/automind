@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-06T13:59:02.493629+00:00",
+  "status": "passed",
+  "s3_checked_versions": 9,
+  "s3_integrity_ok": true,
+  "sessions_cleared": 6,
+  "old_session_rejected_401": true,
+  "restored_max_seq": 0,
+  "replayed_count": 1,
+  "max_visible_seq": 1,
+  "expected_last_seq": 2,
+  "frozen_on_tail_gap": true,
+  "revoked_member_denied_post_unfreeze": true,
+  "withdrawn_doc_hidden_post_unfreeze": true,
+  "measured_rpo_window_seconds": 0.26,
+  "measured_rto_seconds": 0.91,
+  "target_rpo_minutes": 15,
+  "target_rto_hours": 4
+}

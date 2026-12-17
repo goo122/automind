@@ -1,0 +1,27 @@
+{
+  "recorded_at": "2026-12-13T13:55:34.4485055Z",
+  "backup_seconds": 0.33,
+  "restore_and_verify_seconds": 1.68,
+  "restored": [
+    "0024_enterprise",
+    "11|f04204eb2e0965da9664644e69d38383",
+    "13|43ba1e8adc9a1705ba668597b0e106e4",
+    "8|a8375720d4f4555115a6a63cbcba9f37",
+    "34|85d4645ba1b44d760a76974193ffd205",
+    "0",
+    "0",
+    "0"
+  ],
+  "rollback": "0023_p0_security",
+  "reupgraded": [
+    "0024_enterprise",
+    "11|f04204eb2e0965da9664644e69d38383",
+    "13|43ba1e8adc9a1705ba668597b0e106e4",
+    "8|a8375720d4f4555115a6a63cbcba9f37",
+    "34|85d4645ba1b44d760a76974193ffd205",
+    "0",
+    "0",
+    "0"
+  ],
+  "scope": "Isolated PostgreSQL only. F14 event and outbox tables empty. No object storage or PITR."
+}

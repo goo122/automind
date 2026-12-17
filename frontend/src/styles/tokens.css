@@ -1,0 +1,64 @@
+:root {
+  /* Surface & Background */
+  --am-bg: #f4f7fb;
+  --am-surface: #ffffff;
+  --am-surface-muted: #f7f9fd;
+  --am-surface-soft: #f0f4fa;
+  --am-glass: rgba(255, 255, 255, 0.88);
+
+  /* Border & Text */
+  --am-border: #e5eaf2;
+  --am-border-strong: #cfd8e6;
+  --am-text: #1e293b;
+  --am-text-strong: #0f172a;
+  --am-text-muted: #64748b;
+  --am-text-subtle: #94a3b8;
+
+  /* Brand & Gradients */
+  --am-primary: #2563eb;
+  --am-primary-hover: #1d4ed8;
+  --am-primary-soft: #eff6ff;
+  --am-primary-ring: rgba(37, 99, 235, 0.16);
+  --am-accent: #4f46e5;
+  --am-gradient-brand: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  --am-gradient-hero: linear-gradient(125deg, #eef4ff 0%, #f5f3ff 48%, #ffffff 100%);
+  --am-nav-bg: #0f1b33;
+  --am-nav-pill: #1c2b4a;
+
+  /* Semantic Colors */
+  --am-success: #10b981;
+  --am-success-soft: #ecfdf5;
+  --am-warning: #d97706;
+  --am-warning-soft: #fffbeb;
+  --am-danger: #ef4444;
+  --am-danger-soft: #fef2f2;
+  --am-info-soft: #f1f5f9;
+
+  /* Radius */
+  --am-radius-card: 14px;
+  --am-radius-panel: 12px;
+  --am-radius-btn: 9px;
+
+  /* Elevation */
+  --am-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --am-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --am-shadow-hover: 0 10px 26px -6px rgba(37, 99, 235, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+  --am-shadow-float: 0 20px 44px -12px rgba(15, 23, 42, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+
+  /* Element Plus Theme Overrides */
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #60a5fa;
+  --el-color-primary-light-5: #93c5fd;
+  --el-color-primary-light-7: #bfdbfe;
+  --el-color-primary-light-8: #dbeafe;
+  --el-color-primary-light-9: #eff6ff;
+  --el-color-primary-dark-2: #1d4ed8;
+  --el-border-color: #e2e8f0;
+  --el-border-color-light: #e8edf5;
+  --el-border-color-lighter: #eef2f7;
+  --el-fill-color-light: #f8fafc;
+  --el-border-radius-base: 9px;
+  --el-text-color-primary: #0f172a;
+  --el-text-color-regular: #334155;
+  --el-text-color-secondary: #64748b;
+}

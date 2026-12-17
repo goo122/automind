@@ -1,0 +1,26 @@
+{
+  "passed": 21,
+  "cases": [
+    "  ok  1 e2e\\automind.spec.ts:83:1 › 质保理赔筛选、单案详情与车辆档案 (3.9s)",
+    "  ok  2 e2e\\automind.spec.ts:129:1 › 质保理赔退回补件、复核通过与统计下钻 (8.7s)",
+    "  ok  3 e2e\\automind.spec.ts:195:1 › 智能协同按车况决定是否生成草稿，修改目标后清除旧结果 (1.9s)",
+    "  ok  4 e2e\\automind.spec.ts:221:1 › 库存任务从业务办理进入，核对依据并恢复未提交草稿 (2.0s)",
+    "  ok  5 e2e\\automind.spec.ts:240:1 › 库存任务缺少车辆时补问，多车选择中断后可继续 (1.7s)",
+    "  ok  6 e2e\\automind.spec.ts:257:1 › 售后会话从成交单追问费用、选定工单并恢复电池检查 (2.1s)",
+    "  ok  7 e2e\\automind.spec.ts:286:1 › 售后会话多车补问、偏好清除和业务线隔离 (4.0s)",
+    "  ok  8 e2e\\automind.spec.ts:322:1 › 售后会话补充 VIN 后连续追问，恢复时失去权限不展示历史 (2.1s)",
+    "  ok  9 e2e\\automind.spec.ts:354:1 › 待办中心合并车辆提醒并定位处置证据 (1.7s)",
+    "  ok 10 e2e\\automind.spec.ts:371:1 › 待办中心待核实交割单定位与项目切换 (3.2s)",
+    "  ok 11 e2e\\automind.spec.ts:386:1 › 经营驾驶舱比较边界和趋势分桶 (70ms)",
+    "  ok 12 e2e\\automind.spec.ts:399:1 › 经营驾驶舱租户管理员只看租户预算 (1.2s)",
+    "  ok 13 e2e\\automind.spec.ts:407:1 › 经营驾驶舱联动筛选、下钻和 CSV 对账 (3.0s)",
+    "  ok 14 e2e\\automind.spec.ts:443:1 › 经营驾驶舱空周期、全屏、项目切换和手机窄屏 (2.8s)",
+    "  ok 15 e2e\\automind.spec.ts:469:1 › 经营决策拆分拍卖贡献并追溯车辆 (3.4s)",
+    "  ok 16 e2e\\automind.spec.ts:496:1 › 经营决策风险证据与切换项目清除 (2.4s)",
+    "  ok 17 e2e\\automind.spec.ts:518:1 › 经营报告生成周报、下载三个格式并切换项目 (3.2s)",
+    "  ok 18 e2e\\automind.spec.ts:544:1 › 企业接入检查批次预览、无效数据和跨业务线清理 (4.9s)",
+    "  ok 19 e2e\\automind.spec.ts:580:1 › 企业接入分析员仅有本人消息入口 (1.2s)",
+    "  ok 20 e2e\\automind.spec.ts:599:1 › 制度更新人工发布与历史对比 (15.6s)",
+    "  ok 21 e2e\\automind.spec.ts:714:3 › M4 Enterprise Frontend E2E Suite › Full M4.6 enterprise workflow: upload, versioning, scanned failure, table citation, tenant isolation, withdraw masking & live revocation (34.5s)"
+  ]
+}

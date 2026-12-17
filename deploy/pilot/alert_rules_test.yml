@@ -1,0 +1,70 @@
+rule_files:
+  - alert_rules.yml
+
+evaluation_interval: 1m
+
+tests:
+  - interval: 1m
+    input_series:
+      # 1. API 5xx failure rate = 20% (5 errors vs 20 ok over 5m -> 25 total requests)
+      - series: 'automind_http_requests_total{route_template="/api/v1/tenants/{tenant_id}/projects/{project_id}/knowledge-bases/{kb_id}/query",method="POST",status_class="5xx"}'
+        values: "0+1x6"
+      - series: 'automind_http_requests_total{route_template="/api/v1/tenants/{tenant_id}/projects/{project_id}/knowledge-bases/{kb_id}/documents",method="GET",status_class="2xx"}'
+        values: "0+4x6"
+
+      # 2. QA total P95 latency > 12s (buckets up to 25s)
+      - series: 'automind_qa_stage_duration_seconds_bucket{stage="total",le="12"}'
+        values: "0+1x6"
+      - series: 'automind_qa_stage_duration_seconds_bucket{stage="total",le="25"}'
+        values: "0+10x6"
+      - series: 'automind_qa_stage_duration_seconds_bucket{stage="total",le="+Inf"}'
+        values: "0+10x6"
+
+      # 3. Ingestion queue backlog > 600s sustained for > 5m
+      - series: "automind_ingestion_oldest_queued_seconds"
+        values: "750 780 810 840 870 900 930"
+
+      # 4. Security / outbound block spike
+      - series: 'automind_security_events_total{category="outbound_blocked"}'
+        values: "0 0 0 1 1 1"
+
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: AutoMindApiHighFailureRate
+        exp_alerts:
+          - exp_labels:
+              severity: critical
+              owner: app-oncall
+            exp_annotations:
+              summary: "AutoMind API 5 分钟 5xx 失败率超过 5% (总请求 >= 20)"
+              action: "按响应 X-Request-ID 排查 PostgreSQL、检索模块或上游模型接口健康状态"
+
+      - eval_time: 6m
+        alertname: AutoMindQaP95LatencyHigh
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              owner: backend-lead
+            exp_annotations:
+              summary: "AutoMind 问答端到端 P95 延迟超过 12s 基线"
+              action: "对比 rewrite/retrieval/generate 分阶段指标及 pgvector EXPLAIN 计划"
+
+      - eval_time: 6m
+        alertname: AutoMindIngestionQueueBacklog
+        exp_alerts:
+          - exp_labels:
+              severity: warning
+              owner: worker-oncall
+            exp_annotations:
+              summary: "AutoMind 离线文档解析队列最老任务等待超过 10 分钟"
+              action: "检查 Worker 进程存活、解析子进程资源、S3 连通性与模型限流状态"
+
+      - eval_time: 5m
+        alertname: AutoMindSecurityOrOutboundBlock
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              owner: security-platform-lead
+            exp_annotations:
+              summary: "检测到越权阻断、非法模型外发拦截或项目灾备冻结事件"
+              action: "立即按 request_id 核查脱敏安全审计日志并评估是否冻结相关空间"

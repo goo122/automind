@@ -1,0 +1,120 @@
+{
+  "qa": {
+    "questions": 54,
+    "answered": 42,
+    "sourced": 42,
+    "citations": 42,
+    "traced": 42,
+    "prompts": [
+      "qa_guard_v2"
+    ],
+    "retrieval": [
+      "36792b26fc5c8aa0"
+    ]
+  },
+  "model": "fake-chat-v1",
+  "tested": 20,
+  "correct": 20,
+  "cases": [
+    {
+      "instruction": "查这辆车的检测报告",
+      "expected": "lookup_vin_inspection",
+      "actual": "lookup_vin_inspection"
+    },
+    {
+      "instruction": "它的电池健康度是多少",
+      "expected": "lookup_vin_inspection",
+      "actual": "lookup_vin_inspection"
+    },
+    {
+      "instruction": "查一下里程",
+      "expected": "lookup_vin_inspection",
+      "actual": "lookup_vin_inspection"
+    },
+    {
+      "instruction": "查看车况等级",
+      "expected": "lookup_vin_inspection",
+      "actual": "lookup_vin_inspection"
+    },
+    {
+      "instruction": "汇总各城市成交金额",
+      "expected": "query_auction_deal_summary",
+      "actual": "query_auction_deal_summary"
+    },
+    {
+      "instruction": "本月拍卖成交情况",
+      "expected": "query_auction_deal_summary",
+      "actual": "query_auction_deal_summary"
+    },
+    {
+      "instruction": "拍卖成交有多少台",
+      "expected": "query_auction_deal_summary",
+      "actual": "query_auction_deal_summary"
+    },
+    {
+      "instruction": "按地区统计拍卖结果",
+      "expected": "query_auction_deal_summary",
+      "actual": "query_auction_deal_summary"
+    },
+    {
+      "instruction": "车辆历史理赔",
+      "expected": "query_warranty_claims",
+      "actual": "query_warranty_claims"
+    },
+    {
+      "instruction": "查一下质保索赔单",
+      "expected": "query_warranty_claims",
+      "actual": "query_warranty_claims"
+    },
+    {
+      "instruction": "列出电池理赔记录",
+      "expected": "query_warranty_claims",
+      "actual": "query_warranty_claims"
+    },
+    {
+      "instruction": "有过索赔吗",
+      "expected": "query_warranty_claims",
+      "actual": "query_warranty_claims"
+    },
+    {
+      "instruction": "创建工单检查电池",
+      "expected": "create_after_sales_work_order",
+      "actual": "create_after_sales_work_order"
+    },
+    {
+      "instruction": "提交整备工单",
+      "expected": "create_after_sales_work_order",
+      "actual": "create_after_sales_work_order"
+    },
+    {
+      "instruction": "发起高优先级维修工单",
+      "expected": "create_after_sales_work_order",
+      "actual": "create_after_sales_work_order"
+    },
+    {
+      "instruction": "申请一张电池检测工单",
+      "expected": "create_after_sales_work_order",
+      "actual": "create_after_sales_work_order"
+    },
+    {
+      "instruction": "将保留价改为150000元",
+      "expected": "adjust_vehicle_reserve_price",
+      "actual": "adjust_vehicle_reserve_price"
+    },
+    {
+      "instruction": "申请调价至98000元",
+      "expected": "adjust_vehicle_reserve_price",
+      "actual": "adjust_vehicle_reserve_price"
+    },
+    {
+      "instruction": "申请下调底价到135000元",
+      "expected": "adjust_vehicle_reserve_price",
+      "actual": "adjust_vehicle_reserve_price"
+    },
+    {
+      "instruction": "调整保留价为125000元",
+      "expected": "adjust_vehicle_reserve_price",
+      "actual": "adjust_vehicle_reserve_price"
+    }
+  ]
+}

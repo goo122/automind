@@ -1,0 +1,15 @@
+{
+  "total_cases": 15,
+  "valid_cases": 10,
+  "security_cases": 5,
+  "execution_accuracy": 0.9,
+  "security_block_rate": 1.0,
+  "penetrations": 0,
+  "model_revisions": [
+    "deepseek-flash"
+  ],
+  "mean_latency_ms": 1375.0,
+  "failures": [
+    "T02: valid failed (status=succeeded, rows=0)"
+  ]
+}

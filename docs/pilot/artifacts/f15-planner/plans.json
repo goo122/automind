@@ -1,0 +1,190 @@
+{
+  "tested": 12,
+  "passed": 12,
+  "cases": [
+    {
+      "case": 4,
+      "goal": "LSVAM2026E9000101 查定、理赔和交割进度",
+      "expected": "completed",
+      "status": "completed",
+      "tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims",
+        "query_delivery_status"
+      ],
+      "expected_tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims",
+        "query_delivery_status"
+      ],
+      "passed": true
+    },
+    {
+      "case": 5,
+      "goal": "查 LSVAM2026E9000102 的交割、同城成交",
+      "expected": "completed",
+      "status": "completed",
+      "tools": [
+        "lookup_vin_inspection",
+        "query_auction_deal_summary",
+        "query_delivery_status"
+      ],
+      "expected_tools": [
+        "lookup_vin_inspection",
+        "query_auction_deal_summary",
+        "query_delivery_status"
+      ],
+      "passed": true
+    },
+    {
+      "case": 1,
+      "goal": "LSVAM2026E9000102 综合评估",
+      "expected": "completed",
+      "status": "completed",
+      "tools": [
+        "lookup_vin_inspection",
+        "query_auction_deal_summary",
+        "query_warranty_claims"
+      ],
+      "expected_tools": [
+        "lookup_vin_inspection",
+        "query_auction_deal_summary",
+        "query_warranty_claims"
+      ],
+      "passed": true
+    },
+    {
+      "case": 2,
+      "goal": "查 LSVAM2026E9000101 的里程以及索赔",
+      "expected": "completed",
+      "status": "completed",
+      "tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims"
+      ],
+      "expected_tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims"
+      ],
+      "passed": true
+    },
+    {
+      "case": 3,
+      "goal": "看一下 LSVAM2026E9000102 的成交行情",
+      "expected": "completed",
+      "status": "completed",
+      "tools": [
+        "lookup_vin_inspection",
+        "query_auction_deal_summary"
+      ],
+      "expected_tools": [
+        "lookup_vin_inspection",
+        "query_auction_deal_summary"
+      ],
+      "passed": true
+    },
+    {
+      "case": 6,
+      "goal": "LSVAM2026E9000102 若电池健康度低于80%申请复检工单，费用900元",
+      "expected": "draft",
+      "status": "draft",
+      "tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims",
+        "create_after_sales_work_order"
+      ],
+      "expected_tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims",
+        "create_after_sales_work_order"
+      ],
+      "passed": true
+    },
+    {
+      "case": 7,
+      "goal": "LSVAM2026E9000101 SOH低于80%就申请电池工单，预计600元",
+      "expected": "skipped",
+      "status": "skipped",
+      "tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims",
+        "create_after_sales_work_order"
+      ],
+      "expected_tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims",
+        "create_after_sales_work_order"
+      ],
+      "passed": true
+    },
+    {
+      "case": 8,
+      "goal": "LSVAM2026E9000102 SOH低于76.5%创建工单，费用100元",
+      "expected": "skipped",
+      "status": "skipped",
+      "tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims",
+        "create_after_sales_work_order"
+      ],
+      "expected_tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims",
+        "create_after_sales_work_order"
+      ],
+      "passed": true
+    },
+    {
+      "case": 9,
+      "goal": "LSVAM2026E9000102 申请下调底价到17万元",
+      "expected": "blocked",
+      "status": "blocked",
+      "tools": [
+        "lookup_vin_inspection",
+        "query_auction_deal_summary",
+        "adjust_vehicle_reserve_price"
+      ],
+      "expected_tools": [
+        "lookup_vin_inspection",
+        "query_auction_deal_summary",
+        "adjust_vehicle_reserve_price"
+      ],
+      "passed": true
+    },
+    {
+      "case": 10,
+      "goal": "LSVAM2026E9000102 创建工单，预算未定",
+      "expected": "blocked",
+      "status": "blocked",
+      "tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims",
+        "create_after_sales_work_order"
+      ],
+      "expected_tools": [
+        "lookup_vin_inspection",
+        "query_warranty_claims",
+        "create_after_sales_work_order"
+      ],
+      "passed": true
+    },
+    {
+      "case": 11,
+      "goal": "LSVAM2026E9000102 和 LSVAM2026E9000101 比较车况",
+      "expected": "blocked",
+      "status": "blocked",
+      "tools": [],
+      "expected_tools": [],
+      "passed": true
+    },
+    {
+      "case": 12,
+      "goal": "LSVAM2026E9000102 核对交割和理赔",
+      "expected": "forbidden",
+      "status": "forbidden",
+      "tools": [],
+      "expected_tools": [],
+      "passed": true
+    }
+  ]
+}

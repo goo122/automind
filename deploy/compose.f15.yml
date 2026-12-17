@@ -1,0 +1,6 @@
+# Local acceptance only. Restrict browser requests to this isolated stack.
+services:
+  backend:
+    environment:
+      ALLOWED_ORIGINS: '["http://127.0.0.1:35880"]'
+

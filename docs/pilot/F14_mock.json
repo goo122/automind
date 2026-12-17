@@ -1,0 +1,172 @@
+[
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "dms.vehicle",
+        "external_id": "LSVAM2026TEST0014",
+        "brand": "模拟汽车",
+        "model_name": "业务验收款",
+        "region": "上海",
+        "fuel_type": "ev",
+        "reserve_price_yuan": "125000.00",
+        "model_year": 2025,
+        "mileage_km": 8000,
+        "condition_grade": "B",
+        "battery_soh": "88.00",
+        "inventory_days": 30,
+        "status": "in_auction"
+      }
+    ]
+  },
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "auction.result",
+        "external_id": "F14-A1",
+        "vin": "LSVAM2026TEST0014",
+        "brand": "模拟汽车",
+        "model_name": "业务验收款",
+        "region": "上海",
+        "fuel_type": "ev",
+        "reserve_price_yuan": "125000.00",
+        "deal_status": "completed",
+        "deal_date": "2026-12-01",
+        "final_price_yuan": "130000.00"
+      }
+    ]
+  },
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "dms.sale",
+        "external_id": "F14-S1",
+        "vin": "LSVAM2026TEST0014",
+        "amount_yuan": "130000.00",
+        "order_date": "2026-12-01",
+        "status": "paid"
+      }
+    ]
+  },
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "crm.followup",
+        "external_id": "F14-C1",
+        "customer_ref": "CUSTOMER-14",
+        "next_contact": "2026-12-14",
+        "status": "new",
+        "receipt": null
+      }
+    ]
+  },
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "erp.finance",
+        "external_id": "F14-finance",
+        "order_ref": "F14-S1",
+        "amount_yuan": "130000.00",
+        "booked_on": "2026-12-01",
+        "status": "posted"
+      }
+    ]
+  },
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "erp.settlement",
+        "external_id": "F14-settlement",
+        "order_ref": "F14-S1",
+        "amount_yuan": "130000.00",
+        "booked_on": "2026-12-01",
+        "status": "posted"
+      }
+    ]
+  },
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "erp.purchase",
+        "external_id": "F14-purchase",
+        "order_ref": "F14-S1",
+        "amount_yuan": "110000.00",
+        "booked_on": "2026-12-01",
+        "status": "posted"
+      }
+    ]
+  },
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "service.order",
+        "external_id": "F14-order",
+        "vin": "LSVAM2026TEST0014",
+        "category": "battery",
+        "opened_on": "2026-12-02",
+        "status": "closed",
+        "amount_yuan": "1200.00"
+      }
+    ]
+  },
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "service.repair",
+        "external_id": "F14-repair",
+        "vin": "LSVAM2026TEST0014",
+        "category": "battery",
+        "opened_on": "2026-12-02",
+        "status": "closed",
+        "amount_yuan": "1200.00"
+      }
+    ]
+  },
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "warranty.claim",
+        "external_id": "F14-W1",
+        "vin": "LSVAM2026TEST0014",
+        "model_name": "业务验收款",
+        "claim_category": "battery_three_electric",
+        "claim_amount_yuan": "1200.00",
+        "status": "approved",
+        "reported_at": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "version": "1",
+    "first": 1,
+    "rows": [
+      {
+        "stream": "directory.member",
+        "external_id": "EMP14",
+        "organization": "ORG14",
+        "user_id": "01930000-0000-7000-8000-000000000014",
+        "role": "analyst",
+        "active": true
+      }
+    ]
+  }
+]

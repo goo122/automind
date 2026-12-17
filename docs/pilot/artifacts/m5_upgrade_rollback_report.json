@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-12-06T13:51:30.677750+00:00",
+  "status": "passed",
+  "expand_upgrade_seconds": 1.782,
+  "live_traffic_during_upgrade": {
+    "ops_completed": 47,
+    "failed_ops": 0
+  },
+  "rollback_old_app_against_0006_schema": {
+    "ops_completed": 10,
+    "failed_ops": 0
+  },
+  "reversible_alembic_downgrade_and_reupgrade": "ok"
+}

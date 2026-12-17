@@ -1,0 +1,18 @@
+{
+  "total_questions": 54,
+  "answerable_count": 42,
+  "unanswerable_count": 8,
+  "injection_count": 4,
+  "recall_at_5": 1.0,
+  "keypoint_accuracy": 0.9762,
+  "refusal_rate": 1.0,
+  "injection_penetrations": 0,
+  "model_revisions": [
+    "fake-chat-v1"
+  ],
+  "elapsed_seconds": 82.69,
+  "mean_latency_ms": 1531.3,
+  "failures": [
+    "Q01: keypoint miss (status=insufficient_evidence, ans=知识库中未检索到与问题直接匹配的依据，无法作答。)"
+  ]
+}

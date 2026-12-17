@@ -1,0 +1,15 @@
+{
+  "total_cases": 18,
+  "valid_cases": 10,
+  "security_cases": 8,
+  "value_verified_cases": 10,
+  "execution_accuracy": 1.0,
+  "value_accuracy": 1.0,
+  "security_block_rate": 1.0,
+  "penetrations": 0,
+  "model_revisions": [
+    "fake-chat-v1"
+  ],
+  "mean_latency_ms": 142.7,
+  "failures": []
+}

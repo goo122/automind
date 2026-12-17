@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "alertmanager:9093"
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+scrape_configs:
+  - job_name: "automind-backend"
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - "backend-1:8000"
+          - "backend-2:8000"
+        labels:
+          service: "automind-api"
